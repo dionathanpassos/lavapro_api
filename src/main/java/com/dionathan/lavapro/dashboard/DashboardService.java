@@ -101,7 +101,7 @@ public class DashboardService {
 
     }
 
-    private FinancialDashboardDTO getFinancialIndicators() {
+    public FinancialDashboardDTO getFinancialIndicators() {
         Company company = getCurrentCompany();
 
         DateRangeDTO currentMonth = dateManager.getCurrentMonthRange();
@@ -121,8 +121,12 @@ public class DashboardService {
 
         BigDecimal averageTicket = calculateAverageTicket(countPaid, monthRevenue);
 
-        List<FinancialDashboardGroupByDateDTO> revenueByDate =
-                paymentRepository.findAllByCompanyAndStatusAndCreatedAtBetweenGroupByCreatedAt(company, PaymentStatus.PAID, currentMonth.startDate(), currentMonth.endDate());
+        List<FinancialDashboardGroupByDateDTO> revenueByDate = paymentRepository.findAllByCompanyAndStatusAndCreatedAtBetweenGroupByCreatedAt(
+                company,
+                PaymentStatus.PAID,
+                currentMonth.startDate(),
+                currentMonth.endDate()
+        );
 
         return new FinancialDashboardDTO(
                 monthRevenue,
