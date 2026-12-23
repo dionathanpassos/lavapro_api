@@ -33,30 +33,11 @@ public class DashboardService {
     private final CashFlowRepository cashFlowRepository;
     private final ServiceOrderItemRepository serviceOrderItemRepository;
 
-    @Transactional(readOnly = true)
-    public DashboardResponseDTO getDashboard() {
-
-        ServiceOrderDashboardDTO serviceOrders = getServiceOrderIndicators();
-        CustomerDashboardDTO customers = getCustomerIndicators();
-        FinancialDashboardDTO financial = getFinancialIndicators();
-        CashFlowDashboardDTO cashFlow = getCashFlowIndicators();
-        List<BestSellingServiceDTO> services = getServiceIndicators();
-
-        return new DashboardResponseDTO(
-                serviceOrders,
-                customers,
-                financial,
-                cashFlow,
-                services
-
-        );
-    }
-
     public Company getCurrentCompany() {
         return authenticatedUserService.getAuthenticatedUser().getCompany();
     }
 
-    private ServiceOrderDashboardDTO getServiceOrderIndicators() {
+    public ServiceOrderDashboardDTO getServiceOrderIndicators() {
         Company company = getCurrentCompany();
 
         DateRangeDTO currentDay = dateManager.getCustomDayRange(LocalDate.now());
@@ -90,7 +71,7 @@ public class DashboardService {
         );
     }
 
-    private CustomerDashboardDTO getCustomerIndicators() {
+    public CustomerDashboardDTO getCustomerIndicators() {
         Company company = getCurrentCompany();
 
         Long customers = customerRepository.countByCompany(company);
@@ -138,7 +119,7 @@ public class DashboardService {
         );
     }
 
-    private CashFlowDashboardDTO getCashFlowIndicators() {
+    public CashFlowDashboardDTO getCashFlowIndicators() {
         Company company = getCurrentCompany();
 
         DateRangeDTO currentMonth = dateManager.getCurrentMonthRange();
@@ -168,7 +149,7 @@ public class DashboardService {
         );
     }
 
-    private List<BestSellingServiceDTO> getServiceIndicators() {
+    public List<BestSellingServiceDTO> getServiceIndicators() {
         Company company = getCurrentCompany();
 
         DateRangeDTO currentMonth = dateManager.getCurrentMonthRange();
